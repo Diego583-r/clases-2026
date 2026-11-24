@@ -1,0 +1,150 @@
+
+PT2.html
+100 %
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const PALABRAS = ["luna", "cable", "motor", "arena"];
+        const VALORES = [6, 4, 8, 5];
+        let palabrasUsada = [false, false, false, false]
+
+
+        let palabrasMenu = ""
+        let turno = "JUGADOR 1"
+
+        let totalPuntosJ1 = 0
+        let totalPuntosJ2 = 0
+
+        //Mostrar dos arrays sincronizados
+        for (let i = 0; i < PALABRAS.length; i++) {
+            palabrasMenu += (i + 1) + ". "
+            if (palabrasUsada[i]) {
+                palabrasMenu += "XXXX"
+            } else {
+                palabrasMenu += PALABRAS[i].toUpperCase() + " - " + VALORES[i] + " pt" + "\n"
+            }
+        }
+
+        let posicionUsuario = prompt(
+            "TURNO DEL " + turno
+            + "\nJugador 1: " + totalPuntosJ1 + " pts   |   " + "Jugador 2: " + totalPuntosJ2 + " pts"
+            + "\nEL DUELO DE PALABRAS\n"
+            + palabrasMenu
+            + "Selecciona una palabra (1-4) o escribe RENDIRSE: ")
+
+        let todasUsadas = false
+        while (!todasUsadas && posicionUsuario != "RENDIRSE") {
+
+            posicionUsuario -= 1
+            let palabraElegida = PALABRAS[posicionUsuario].toUpperCase()
+            let valorPalabraElegida = VALORES[posicionUsuario]
+            let ultimaLetra = palabraElegida[palabraElegida.length - 1]
+
+            palabrasUsada[posicionUsuario] = true
+
+            let palabraNueva = prompt("Palabra: " + palabraElegida + " | Valor máximo: " + valorPalabraElegida + " puntos\n"
+                + "Introduce una palabra que contenga la letra " + ultimaLetra + ":").toUpperCase()
+
+            let puntosConsguidos = 0
+            if (palabraNueva.startsWith(ultimaLetra)) {
+                alert("Has conseguido " + valorPalabraElegida + " puntos." + " Empieza por " + ultimaLetra)
+                puntosConsguidos = valorPalabraElegida
+            } else if (palabraNueva.includes(ultimaLetra)) {
+                alert("Has conseguido 1 punto." + " Tu palabra contiene la " + ultimaLetra)
+                puntosConsguidos = 1
+            } else {
+                alert("Has conseguido 0 puntos." + " Tu palabra no contiene ni empieza por la " + ultimaLetra)
+            }
+
+            todasUsadas = true
+            for (const estado of palabrasUsada) {
+                if (estado == false) {
+                    todasUsadas = false
+                }
+            }
+
+            if (turno == "JUGADOR 1") {
+                totalPuntosJ1 += puntosConsguidos
+            } else {
+                totalPuntosJ2 += puntosConsguidos
+            }
+
+            if (!todasUsadas) {
+                if (turno == "JUGADOR 1") {
+                    turno = "JUGADOR 2"
+                } else {
+                    turno = "JUGADOR 1"
+                }
+
+                palabrasMenu = ""
+                //Mostrar dos arrays sincronizados
+                for (let i = 0; i < PALABRAS.length; i++) {
+                    palabrasMenu += (i + 1) + ". "
+                    if (palabrasUsada[i]) {
+                        palabrasMenu += "XXXX\n"
+                    } else {
+                        palabrasMenu += PALABRAS[i].toUpperCase() + " - " + VALORES[i] + " pt" + "\n"
+                    }
+                }
+                posicionUsuario = prompt(
+                    "TURNO DEL " + turno
+                    + "\nJugador 1: " + totalPuntosJ1 + " pts   |   " + "Jugador 2: " + totalPuntosJ2 + " pts"
+                    + "\nEL DUELO DE PALABRAS\n"
+                    + palabrasMenu
+                    + "Selecciona una palabra (1-4) o escribe RENDIRSE:")
+            }
+        }
+
+        if (posicionUsuario == "RENDIRSE") {
+            if (turno == "Jugador 1") {
+                alert("Jugador 1 se ha rendido. Ha ganadao Jugador 2")
+            } else {
+                alert("Jugador 2 se ha rendido. Ha ganadao Jugador 1")
+            }
+            console.log("Partida acabada por Rendicion");
+
+        } else {
+            if (totalPuntosJ1 > totalPuntosJ2) {
+                alert("Jugador 1 gana con " + totalPuntosJ1 + " pts")
+                console.log("Jugador 1 gana con " + totalPuntosJ1 + " pts")
+            } else if (totalPuntosJ1 < totalPuntosJ2) {
+                alert("Jugador 2 gana con " + totalPuntosJ2 + " pts")
+                console.log("Jugador 2 gana con " + totalPuntosJ2 + " pts")
+            } else {
+                alert("Empate")
+                console.log("Empate")
+            }
+            console.log("Partida acabada usando todas las palabras");
+
+        }
+
+        console.log("Jug1: " + totalPuntosJ1);
+        console.log("Jug2: " + totalPuntosJ2);
+        let suma = 0
+        for (const element of VALORES) {
+            suma += element
+        }
+        let max = VALORES[0]
+        let posicionDelMaximo = 0
+        for (let i = 0; i < VALORES.length; i++) {
+            if (VALORES[i] > max) {
+                max = VALORES[i]
+                posicionDelMaximo = i
+            }
+        }
+
+        console.log("Palabra mayor valor: " + PALABRAS[posicionDelMaximo]);
+        console.log("Puntuacion Palabra mayor valor: " + VALORES[posicionDelMaximo]);
+
+    </script>
+</body>
+
+</html>

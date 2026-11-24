@@ -1,0 +1,66 @@
+<script>
+    // EXAMEN 2 DUELO
+    const palabras = ["luna", "cable", "motor", "arena"];
+    const valores = [6, 4, 8, 5];
+    const SEPARADOR = "     "
+
+    let puntos1 = 0;
+    let puntos2 = 0;
+    let jugador = 1;
+    let continuar = true;
+    turnos = 1;
+
+    while (continuar && turnos <= 4) {
+        let posicion = Number(prompt(`EL DUELO DE PALABRAS\n1. ${palabras[0]} - ${valores[0]} pt${SEPARADOR}2. ${palabras[1]} - ${valores[1]} pt\n3. ${palabras[2]} - ${valores[2]} pt${SEPARADOR} 4. ${palabras[3]} - ${valores[3]} pt` + "\nJugador " + jugador + ", elige una posicion del 1 al 4"))
+
+        while (posicion < 1 || posicion > 4) {
+            posicion = Number(prompt("Posicion incorrecta. Elige del 1 al 4"));
+        }
+        let palabra = palabras[posicion - 1];
+        let letra = palabra[palabra.length - 1]
+        let respuesta = prompt(`PALABRA: ${palabras[posicion - 1]} | Valor maximo: ${valores[posicion - 1]}` + "\nEscribe una palabra que empiece por " + letra)
+        respuesta = respuesta.trim().toUpperCase()
+
+        if (respuesta === "RENDIRSE") {
+            continuar = false;
+            alert(`El jugador se ha rendido`)
+        } else {
+            if (respuesta.length < 4) {
+                alert("La palabra debe tener al menos 4 letras.");
+            } else if (respuesta[0] === letra.toUpperCase()) {
+                if (jugador === 1) {
+                    puntos1 += valores[posicion - 1]
+                } else {
+                    puntos2 += valores[posicion - 1]
+                }
+
+                alert("Correcto, has ganado " + valores[posicion - 1] + " puntos")
+            } else {
+                alert("Incorrecto, no has ganado puntos")
+            }
+            alert("Jugador 1:" + puntos1 + " puntos\nJugador 2:" + puntos2 + " puntos")
+            if (jugador === 1) {
+                jugador = 2;
+            } else {
+                jugador = 1;
+            }
+        }
+        turnos++
+    }
+    console.log("Jugador 1: " + puntos1);
+    console.log("Jugador 2: " + puntos2);
+    console.log("Total de puntos: " + (puntos1 + puntos2));
+
+    if (puntos1 > puntos2) {
+        console.log("Ganador: Jugador 1: ");
+        console.log("Mayor puntuacion: " + puntos1)
+    }
+    if (puntos1 < puntos2) {
+        console.log("Ganador: Jugador 2: ");
+        console.log("Mayor puntuacion: " + puntos2)
+    } else {
+        console.log("Empate")
+        console.log("Mayor puntuacion: " + puntos1)
+    }
+
+</script>
