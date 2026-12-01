@@ -3,8 +3,8 @@ let numerosImpares = []
 let numeros = []
 let numerosPares = []
 
-function obtenerImpares() {
-    for (let i = 0; i < numeros.length; i++) {
+function obtenerImpares(arr) {
+    for (let i = 0; i < arr.length; i++) {
         if (numeros[i] % 2 === 0) {
             numerosPares.push(numeros[i])
         } else {
@@ -25,7 +25,7 @@ do {
     }
 } while (!finPrograma)
 
-obtenerImpares()
+obtenerImpares(numeros)
 
 console.log(`Numeros impares: ` + numerosImpares)
 console.log(`Numeros pares: ` + numerosPares)

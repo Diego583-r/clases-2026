@@ -3,13 +3,13 @@
 let numeros = []
 let numeroIgual = []
 
-function filtrarNumerosMayores(array, valor) {
+function filtrarNumerosMayores(array, limite) {
     let numerosMayores = []
     for (let i = 0; i < array.length; i++) {
-        if (array[i] > valor) {
+        if (array[i] > limite) {
             numerosMayores.push(array[i])
         }
-        if (array[i] <= valor) {
+        if (array[i] <= limite) {
             numeroIgual.push(array[i])
         }
     }

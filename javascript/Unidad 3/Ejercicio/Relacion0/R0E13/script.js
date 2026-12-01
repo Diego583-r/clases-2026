@@ -3,12 +3,9 @@ let numeros = []
 let numerosInvertidos = []
 function invertirArray(arr) {
     let ultimoNumero
-    // Guardamos la longitud inicial porque .pop() vaciara el array
     let totalElementos = arr.length
-
-    for (let i = 0; i < totalElementos; i++) {
-        ultimoNumero = arr.pop();
-        numerosInvertidos.push(ultimoNumero)
+    for (let i = arr.length - 1; i >= 0; i--) {
+        numerosInvertidos.push(arr[i])
     }
     return numerosInvertidos
 }
@@ -27,5 +24,5 @@ let numerosCopy = [...numeros]
 
 invertirArray(numeros)
 
-console.log(numerosCopy)
-console.log(numerosInvertidos)
+console.log(`Array original: ${numerosCopy} `)
+console.log(`resultado: ${numerosInvertidos}`)
