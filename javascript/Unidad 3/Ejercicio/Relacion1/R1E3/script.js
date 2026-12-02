@@ -14,4 +14,4 @@ let cantidadNumeros = Number(prompt("Introduce la cantidad maxima que debe haber
 let maximoNumeros = Number(prompt("Introduce el limite maximo que debe ser la cantidad de un numero: "))
 
 const resultado = arrayAleatorio(cantidadNumeros, maximoNumeros);
-console.log("Resultado:", resultado);
+console.log("Resultado:" + resultado);
