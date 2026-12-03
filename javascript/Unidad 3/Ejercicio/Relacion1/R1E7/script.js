@@ -1,5 +1,4 @@
 // Crea una función juegoAdivinaNumero  que reciba el intento del usuario, genere un número aleatorio entre 1 y 10 y devuelva un mensaje indicando si el intento es menor, mayor o igual al número generado. Solicita el intento y muestra el resultado desde el programa principal.
-let contador = 1
 const MENSAJES = {
     ganador: "¡Has ganado! intentos: ",
     mayor: "El número es mayor turno: ",
