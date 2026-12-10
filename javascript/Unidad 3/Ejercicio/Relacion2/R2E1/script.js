@@ -1,9 +1,12 @@
 
 function numeroAleatorio() {
-    const aleatorio = Math.floor(Math.random() * 999) + 1;
-    return aleatorio
+    let aleatorio = "";
+    let limite = 3
+    for (let i = 0; i < limite; i++) {
+        aleatorio += Math.floor(Math.random() * 10);
+    }
+    return aleatorio;
 }
-
 function generarNombre(nombre, apellido) {
     let parteApellido = apellido.toLowerCase()
     let parteNombre = nombre.toLowerCase()
