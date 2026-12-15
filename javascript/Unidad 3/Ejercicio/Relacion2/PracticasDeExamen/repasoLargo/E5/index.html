@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>El desafío final para cargar el trineo</title>
+</head>
+
+<body>
+    <script>
+
+        // Escribe aquí tus funciones.
+
+        function resolverRonda(repeticiones, peso, fatigaAnterior, objetivoMinimo = 10) {
+            if (repeticiones === 0) {
+                return [0, Math.max(0, fatigaAnterior - 20), 0];
+            }
+
+            const objetivoCumplido = repeticiones >= objetivoMinimo;
+            let puntos = repeticiones * peso;
+            if (objetivoCumplido) {
+                puntos += 25;
+            }
+            if (fatigaAnterior >= 60) {
+                puntos = Math.max(0, puntos - 15);
+            }
+
+            const fatigaNueva = Math.min(
+                100,
+                fatigaAnterior + repeticiones + peso + (objetivoCumplido ? 5 : 0)
+            );
+            return [puntos, fatigaNueva, objetivoCumplido ? 2 : 1];
+        }
+
+        // PROGRAMA PRINCIPAL
+        // Descomenta cada bloque completo cuando hayas implementado su función.
+
+        // BLOQUE 1 - Resolver una ronda de entrenamiento
+
+        console.log("Ronda con fatiga: [" + resolverRonda(10, 5, 60) + "] (esperado: 60,80,2)");
+        console.log("Descanso: [" + resolverRonda(0, 5, 12) + "] (esperado: 0,0,0)");
+        console.log("Ronda insuficiente: [" + resolverRonda(2, 3, 98, 8) + "] (esperado: 0,100,1)");
+
+
+        // BLOQUE 2 - Simular un entrenamiento completo
+        
+        console.log("Simulación determinista [puntos,fatiga,rondas,descansos,cumplidas,racha,éxito]: [" + simularEntreno(100,5,5,10,80,10,10) + "] (esperado: 120,80,4,2,2,1,1)");
+        console.log("Sin rondas: [" + simularEntreno(100,0,5,10,70,5,12) + "] (esperado: 0,70,0,0,0,0,0)");
+        console.log("Solo descanso: [" + simularEntreno(100,1,5,10,100,5,12) + "] (esperado: 0,80,1,1,0,0,0)");
+        console.log("Simulación aleatoria: [" + simularEntreno(300,10,8,10,0,5,12) + "]");
+        
+
+        // BLOQUE 3 - Comparar distintas estrategias
+        
+        console.log("Comparación determinista: [" + compararPesos([5,10],2,100,5,10,80,10,10) + "] (esperado: 2,240,8,4,1,160,2,220,4,2,1,170,0)");
+        console.log("Sin simulaciones: [" + compararPesos([5],0,100,5,10,0,5,12) + "] (esperado: 0,0,0,0,0,0,0)");
+        console.log("Sin estrategias: [" + compararPesos([],3,100,5,10,0,5,12) + "] (esperado: -1)");
+        let informePesos = compararPesos([5,8,12],20,300,12,10,0,5,12);
+        console.log("Comparación de 3 pesos (20 sesiones por peso): [" + informePesos + "]");
+        console.log("El índice de la estrategia ganadora es " + informePesos[informePesos.length-1] + ".");
+        
+
+    </script>
+</body>
+
+</html>
