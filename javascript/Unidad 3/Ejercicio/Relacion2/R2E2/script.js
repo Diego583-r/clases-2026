@@ -21,7 +21,7 @@ function pedirHoraValida(mensaje) {
         } else {
             minutosTotales = aMinutos(horaTexto);
         }
-    } while (minutosTotales < 0 || minutosTotales > 1439);
+    } while (minutosTotales < 0 || minutosTotales > 1439);  
 
     return horaTexto;
 }
