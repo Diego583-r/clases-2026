@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>03 · La rutina sorpresa de los elfos</title>
+</head>
+
+<body>
+    <script>
+
+        // Escribe aquí tus funciones.
+
+        function enteroAleatorio(min, max) {
+            return Math.floor(Math.random() * (max - min + 1) + min)
+        }
+        function generarRutina(entreno, numeroPosiciones = 5) {
+
+            let rutina = []
+            let numeroEjercicioAnterior = -1
+            for (let i = 0; i < numeroPosiciones; i++) {
+                let numeroEjercicio = enteroAleatorio(0, entreno.length - 1)
+                while (numeroEjercicio == numeroEjercicioAnterior) {
+                    numeroEjercicio = enteroAleatorio(0, entreno.length - 1)
+                }
+                numeroEjercicioAnterior = numeroEjercicio
+                rutina.push(entreno[numeroEjercicio])
+            }
+            return rutina
+        }
+
+        function contarFrecuencias(catalogoEjercicios, numRutinas, numeroEjerciciosPorRutina) {
+            let contadorEjercicios = []
+            for (let i = 0; i < catalogoEjercicios.length; i++) {
+                contadorEjercicios.push(0)
+            }
+            for (let i = 0; i < numRutinas; i++) {
+                let rutina = generarRutina(catalogoEjercicios, numeroEjerciciosPorRutina)
+                //["remo", "plancha", "remo", "press"]
+                for (let j = 0; j < rutina.length; j++) {
+                    for (let k = 0; k < catalogoEjercicios.length; k++) {
+                        if (rutina[j] == catalogoEjercicios[k]) {
+                            contadorEjercicios[k]++
+                        }
+                    }
+                }
+            }
+            return contadorEjercicios
+        }
+
+        // PROGRAMA PRINCIPAL
+        // Descomenta cada bloque completo cuando hayas implementado su función.
+
+        // BLOQUE 1 - Generar un entero aleatorio
+
+        console.log("Número aleatorio entre 2 y 5: " + enteroAleatorio(2, 5));
+        console.log("Número con límites iguales: " + enteroAleatorio(7, 7));
+        console.log("Número entre -3 y 1: " + enteroAleatorio(-3, 1));
+
+
+        // BLOQUE 2 - Crear una rutina sin repeticiones consecutivas
+
+        let ejercicios = ["remo", "plancha", "sentadilla", "press"];
+        console.log("Rutina de 5 ejercicios: " + generarRutina(ejercicios).join(", "));
+        console.log("Rutina de 8 ejercicios: " + generarRutina(ejercicios, 8).join(", "));
+        console.log("Rutina de 0 ejercicios: " + generarRutina(ejercicios, 0).length + " posiciones.");
+
+
+        // BLOQUE 3 - Estudiar la frecuencia de los ejercicios
+        /*
+        let catalogo = ["remo", "plancha", "sentadilla", "press"];
+        let frecuencias = contarFrecuencias(catalogo, 4, 5);
+        let suma = 0;
+        for (let i = 0; i < catalogo.length; i++) {
+            console.log(catalogo[i] + ": " + frecuencias[i] + " apariciones.");
+            suma += frecuencias[i];
+        }
+        console.log("Total de apariciones en 4 rutinas de 5: " + suma + " (esperado: 20).");
+        console.log("Con 2 ejercicios y 3 rutinas de 4: " +
+            contarFrecuencias(["remo", "plancha"], 3, 4).join(", ") + " (esperado: 6, 6).");
+        console.log("Sin rutinas: " + contarFrecuencias(catalogo, 0, 5).join(", "));
+        */
+
+    </script>
+</body>
+
+</html>
