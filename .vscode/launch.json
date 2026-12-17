@@ -4,8 +4,34 @@
     // Para más información, visite: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-        
-    
+        {
+            "type": "java",
+            "name": "CarnetGamer",
+            "request": "launch",
+            "mainClass": "CarnetGamer",
+            "projectName": "clases-2026_ff89efaa"
+        },
+        {
+            "type": "java",
+            "name": "FichaJugador",
+            "request": "launch",
+            "mainClass": "FichaJugador",
+            "projectName": "clases-2026_ff89efaa"
+        },
+        {
+            "type": "java",
+            "name": "MiPrimerPrograma",
+            "request": "launch",
+            "mainClass": "MiPrimerPrograma",
+            "projectName": "clases-2026_ff89efaa"
+        },
+        {
+            "type": "java",
+            "name": "MiPrimerPrograma",
+            "request": "launch",
+            "mainClass": "javascript.Unidad4.Ejercicios.R1.MiPrimerPrograma",
+            "projectName": "clases-2026_ff89efaa"
+        },
         {
             "type": "chrome",
             "request": "launch",
