@@ -1,3 +1,10 @@
+/*
+ * Practica 01 / Programa 05 — El acceso al torneo
+ * Pide codigo, edad y autorizacion. Rechaza edades negativas y permite entrar
+ * solo con el codigo correcto y siendo mayor de edad o teniendo autorizacion.
+ * Para practicar: bloquea a menores de 12 aunque tengan autorizacion y muestra
+ * mensajes distintos para codigo incorrecto y falta de autorizacion.
+ */
 import java.util.Scanner;
 
 public class ControlAcceso {

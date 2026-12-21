@@ -1,3 +1,10 @@
+/*
+ * Practica 01 / Programa 04 — Entradas con descuento
+ * Lee precio y cantidad de entradas, rechaza valores no positivos y calcula
+ * el total. Aplica un 20 % de descuento desde cinco entradas y un 10 % desde
+ * tres. Para practicar: anade un 30 % desde diez entradas y muestra tambien
+ * el precio original.
+ */
 import java.util.Locale;
 import java.util.Scanner;
 
