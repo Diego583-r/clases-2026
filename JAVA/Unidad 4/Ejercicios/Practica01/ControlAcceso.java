@@ -20,11 +20,16 @@ public class ControlAcceso {
         String permiso = teclado.nextLine();
         if (edad < 0) {
             System.out.println("Edad no valida");
-        } else if (codigo.equals(CODIGO)
-                && (edad >= 18 || permiso.equalsIgnoreCase("si"))) {
+        } else if (codigo.equals(CODIGO) && (edad >= 18 || permiso.equalsIgnoreCase("si")) && edad >= 12) {
             System.out.println("Acceso permitido");
         } else {
-            System.out.println("Acceso denegado");
+            if (!codigo.equals(CODIGO)) {
+                System.out.println("Codigo incorrecto");
+            } else if (edad < 12) {
+                System.out.println("Acceso denegado: menores de 12 no permitidos");
+            } else {
+                System.out.println("Acceso denegado: falta de autorizacion");
+            }
         }
         teclado.close();
     }
